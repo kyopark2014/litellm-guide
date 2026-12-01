@@ -113,6 +113,14 @@ DEFAULT_BEDROCK_MODELS: list[dict] = [
         },
         "model_info": {"description": "Claude Haiku 4.5 via Bedrock"},
     },
+    {
+        "model_name": "amazon-ergo",
+        "litellm_params": {
+            "model": "bedrock/converse/us.amazon.ergo-1.0",
+            "aws_region_name": "us-west-2",
+        },
+        "model_info": {"description": "Amazon Ergo 1.0 via Bedrock Converse (us.amazon.ergo-1.0)"},
+    },
 ]
 
 # GPT via Bedrock Mantle (SigV4 / ECS task role — no OpenAI API key).
