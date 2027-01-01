@@ -189,21 +189,24 @@ upstream `ghcr.io/berriai/litellm:main-stable`(Wolfi)에는 curl이 없으므로
 
 `python install/uninstaller.py --yes` (또는 `installer.py destroy`)가 삭제합니다.
 
-1. ECS service (scale 0 → delete) → task definition deregister → cluster  
+1. ECS service → task definition deregister + delete → cluster  
 2. ALB listeners → ALB → Target Group  
 3. RDS instance (`SkipFinalSnapshot`) → DB subnet group  
-4. Secrets (`master-key`, `db-password`, ForceDelete)  
-5. IAM roles (attached/inline 정책 제거 후)  
-6. Security groups (교차 ingress revoke 후 `db` → `task` → `alb`)  
+4. Secrets (`master-key`, `db-password`, ForceDelete). RDS 삭제에 실패하면 유지  
+5. IAM roles (정책 제거 후). 같은 스택명이 다른 리전에서 실행 중이면 유지  
+6. Security groups (ingress revoke 후 `db` → `task` → `alb`, ENI 해제까지 재시도)  
 7. CloudWatch log group `/ecs/{stack}`  
-8. 로컬 `.state-{stack}.json` (`--keep-state` 로 유지 가능)
+8. ECR repository `{stack}` (`--keep-ecr` 로 유지. `main-stable-curl` 외의 태그가 있으면 삭제하지 않음)  
+9. 로컬 `.state-{stack}.json` (`--keep-state` 로 유지. 삭제 실패가 있거나 리소스가 하나도 없으면 유지)
+
+하나라도 삭제하지 못하면 종료 코드 1로 끝나며, 원인을 해결한 뒤 다시 실행하면 됩니다.
 
 ```bash
 python install/uninstaller.py --region us-west-2 --stack-name litellm --dry-run
 python install/uninstaller.py --region us-west-2 --stack-name litellm --yes
 ```
 
-**삭제하지 않는 것:** default VPC, subnet, 계정 기본 리소스.
+**삭제하지 않는 것:** default VPC, subnet, ECS service-linked role, 직접 추가한 ACM 인증서와 Route 53 레코드 (ALB가 남아 있으면 실행 결과 끝에 목록으로 안내).
 
 ---
 

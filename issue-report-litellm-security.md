@@ -400,7 +400,7 @@ aws ecs update-service --cluster <stack>-cluster --service <stack>-service --des
 | 로그 보존 | `/ecs/litellm`을 비공개 S3 버킷(퍼블릭 차단, 버전 관리)으로 내보내기 완료 |
 | 그 밖의 증거 | 태스크 정의(DB 비밀번호 가림), GuardDuty 결과를 같은 버킷에 저장. `litellm`이 포함된 CloudTrail 이벤트는 작성 시점에 일부 리전만 저장됨(수집 진행 중) |
 | DB 보존 | RDS 수동 스냅샷 `litellm-incident-20270101-1054` |
-| 스택 삭제 | ECS, 태스크 정의, ALB, 대상 그룹, RDS, 서브넷 그룹, Secrets 2개, IAM role 2개, 보안 그룹 3개, 로그 그룹, ECR, 로컬 state 파일 |
+| 스택 삭제 | ECS, 태스크 정의, ALB, 대상 그룹, RDS, 서브넷 그룹, Secrets 3개(공유 `litellmmapikey` 포함), IAM role 2개, 보안 그룹 3개, 로그 그룹, ECR, 로컬 state 파일 |
 | DNS·인증서 삭제 | 게이트웨이 도메인 2개의 A·AAAA·인증서 검증 CNAME(다른 계정의 Route 53), ACM 인증서 2개. 레코드 사본은 증거 버킷 `dns-backup/`에 보관 |
 
 남은 작업:

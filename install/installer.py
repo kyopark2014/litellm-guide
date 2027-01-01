@@ -661,7 +661,7 @@ def _register_default_models(cfg: Config) -> None:
         print("  Re-run: python install/register_models.py")
 
 
-def destroy(cfg: Config) -> None:
+def destroy(cfg: Config) -> bool:
     """Delegate to uninstaller.py (same resource set as deploy)."""
     install_dir = str(Path(__file__).resolve().parent)
     if install_dir not in sys.path:
@@ -669,7 +669,7 @@ def destroy(cfg: Config) -> None:
     from uninstaller import Config as UConfig
     from uninstaller import uninstall_stack
 
-    uninstall_stack(
+    return uninstall_stack(
         UConfig(region=cfg.region, stack_name=cfg.stack_name),
         dry_run=False,
         keep_state=False,
@@ -732,7 +732,7 @@ def main() -> int:
     elif args.action == "destroy":
         confirm = input(f"Destroy stack '{cfg.stack_name}' in {cfg.region}? [y/N]: ")
         if confirm.lower() == "y":
-            destroy(cfg)
+            return 0 if destroy(cfg) else 1
         else:
             print("Aborted.")
     elif args.action == "status":

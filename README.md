@@ -1393,7 +1393,7 @@ api=anthropic
 
 ## 삭제
 
-`installer.py`로 만든 **모든** 리소스(ECS, ALB, RDS, Secrets, IAM, SG, Logs, 로컬 state)를 제거합니다.
+`installer.py`로 만든 **모든** 리소스(ECS, ALB, RDS, Secrets, IAM, SG, Logs, ECR, 로컬 state)를 제거합니다.
 
 ```bash
 # 미리보기
@@ -1407,7 +1407,9 @@ python install/uninstaller.py --region us-west-2 --stack-name litellm --yes
 
 RDS 삭제에 약 5분 걸릴 수 있습니다.  
 `--keep-state` 로 `install/.state-<stack>.json` 만 남길 수 있습니다.  
-Default VPC/subnet은 건드리지 않습니다. 클라이언트에서는 `ANTHROPIC_*` / `LITELLM_*` 환경변수를 제거하세요.
+`--keep-ecr` 로 curl 이미지 ECR 리포지토리를 남길 수 있습니다.  
+삭제에 실패한 항목이 있으면 종료 코드 1로 끝나며 다시 실행하면 됩니다.  
+Default VPC/subnet, 직접 추가한 ACM 인증서와 Route 53 레코드는 삭제하지 않습니다. 클라이언트에서는 `ANTHROPIC_*` / `LITELLM_*` 환경변수를 제거하세요.
 
 ---
 
